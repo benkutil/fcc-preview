@@ -20,29 +20,52 @@
 }
 .feature .wrap {position:relative;padding-block:clamp(48px,4.55vw,90px)}
 .feature .kicker {display:flex;align-items:center;gap:14px}
-.feature .kicker::before {content:'';width:36px;height:3px;background:var(--gold)}
+.feature :where(p).kicker::before {content:'';width:36px;height:3px;background:var(--gold)}
 .feature h1 {color:var(--cream);font-size:clamp(74px,8.4vw,148px);line-height:.89;margin:.17em 0 .24em}
 .feature h1 span {color:var(--gold)}
 .feature h1 + p {font-size:clamp(17px,1.4vw,24px);max-width:min(39vw,25em);text-wrap:pretty}
 .feature .buttons {margin-top:1.7em}
 .feature .credit {position:absolute;right:0;bottom:0;color:var(--cream);background:var(--ink);padding:6px 14px;font-size:12px}
+.route-page .feature {--gold:var(--lime)}
 .route-page .feature h1 {font-size:min(7.1vw,124px)}
-.route-page .feature > img {object-position:38% 36%}
-.route-page .feature .kicker::before {background:var(--lime)}
+.route-page .feature > img {
+  object-position:38% 36%;
+  filter:grayscale(1) contrast(1.18) brightness(.78);
+  opacity:.87;
+}
+.route-page .feature::before {
+  background:linear-gradient(90deg,var(--ink),rgba(14,46,51,.88) 11%,transparent 40%,rgba(5,24,27,.38));
+}
+.route-trace {
+  position:absolute;
+  top:46%;
+  left:54%;
+  width:min(41%,740px);
+  transform:translateY(-50%);
+  color:var(--lime);
+  pointer-events:none;
+}
+.route-trace img {width:100%;filter:drop-shadow(0 1px 2px #05181bcc)}
+.route-trace .kicker {position:absolute;top:100%;right:4.6%;text-shadow:0 1px 4px #05181b}
 .loops,.roots,.mission .wrap,.board,.policies {padding-block:clamp(48px,5vw,92px)}
 .section-head,.roots,.mission .wrap,.policies {display:grid;grid-template-columns:1fr 1fr;gap:6vw}
 .section-head {align-items:end;margin-bottom:clamp(28px,2.7vw,54px)}
 .section-head h2,.roots h2,.mission h2 {margin-top:.25em}
 .section-head > p {max-width:32em;justify-self:end;text-wrap:pretty}
-.section-head a,.questions a,.sheet {text-decoration:underline;text-decoration-thickness:1px}
-.section-head a:hover,.questions a:hover,.sheet:hover {text-decoration-thickness:2px}
+.section-head a,.questions a {text-decoration:underline;text-decoration-thickness:1px}
+.section-head a:hover,.questions a:hover {text-decoration-thickness:2px}
 .sources {display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-top:1.5em}
 .road-story,.mission {background:var(--cream)}
 .road-story .spread,.awards .spread {padding-block:clamp(50px,5vw,96px)}
 .road-story .spread img,.awards .spread img {aspect-ratio:1.65}
 .route-jump {display:flex;flex-wrap:wrap;gap:0 2em;margin-bottom:1em}
-.route-jump a {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
-.route-jump a:hover {text-decoration-color:currentColor}
+.route-jump a,.loop .sheet {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:underline var(--lime) 3px;
+}
+.route-jump a:hover,.loop .sheet:hover {text-decoration-color:currentColor}
 .loop {
   display:grid;
   align-items:center;
@@ -58,7 +81,6 @@
 .loop dt {font:700 clamp(11px,.88vw,16px)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .loop dd {margin:.12em 0 0;font-size:clamp(22px,1.85vw,34px);font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums}
 .loop .buttons {gap:clamp(14px,2vw,38px);font-size:clamp(15px,1.1vw,19px)}
-.loop .sheet {display:flex;min-height:44px;align-items:center}
 .loop .button {background:var(--ink);color:var(--lime);padding:.95em 1.25em}
 .loop .button:hover {color:var(--paper)}
 /* Club history, board and policies. */
@@ -97,8 +119,13 @@
   .loop .buttons {justify-content:space-between}
 }
 @media (max-width:800px) {
-  .feature > img {position:relative;width:100%;height:clamp(206px,57vw,415px);object-position:50% 40%}
-  .feature::before {width:100%;height:clamp(206px,57vw,415px);background:linear-gradient(0deg,var(--ink),transparent 22%)}
+  .feature {--photo-height:clamp(206px,57vw,415px)}
+  .feature > img {position:relative;width:100%;height:var(--photo-height);object-position:50% 40%}
+  .feature::before {width:100%;height:var(--photo-height);background:linear-gradient(0deg,var(--ink),transparent 22%)}
+  .route-page .feature::before {
+    background:linear-gradient(0deg,var(--ink),transparent 30%),linear-gradient(90deg,transparent 32%,rgba(5,24,27,.4));
+  }
+  .route-trace {left:24%;width:72%;top:calc(var(--photo-height) * .46)}
   .feature .wrap {padding-block:18px 38px}
   .feature .kicker {font-size:clamp(10px,2.8vw,13px);gap:10px;letter-spacing:.04em}
   .feature .kicker::before {width:24px}
